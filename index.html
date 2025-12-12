@@ -3,40 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>電卓</title>
+    <title>3D回転ワードクラウド</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <div class="previous-operand" id="previousOperand"></div>
-            <div class="current-operand" id="currentOperand">0</div>
+    <div class="container">
+        <div class="header">
+            <h1>3D回転ワードクラウド</h1>
+            <p>テキストを入力すると、単語が3D空間でくるくる回ります</p>
         </div>
-        <div class="buttons">
-            <button class="btn btn-function" onclick="calculator.clear()">AC</button>
-            <button class="btn btn-function" onclick="calculator.delete()">DEL</button>
-            <button class="btn btn-operator" onclick="calculator.chooseOperation('÷')">÷</button>
-            <button class="btn btn-operator" onclick="calculator.chooseOperation('×')">×</button>
 
-            <button class="btn btn-number" onclick="calculator.appendNumber('7')">7</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('8')">8</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('9')">9</button>
-            <button class="btn btn-operator" onclick="calculator.chooseOperation('-')">-</button>
-
-            <button class="btn btn-number" onclick="calculator.appendNumber('4')">4</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('5')">5</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('6')">6</button>
-            <button class="btn btn-operator" onclick="calculator.chooseOperation('+')">+</button>
-
-            <button class="btn btn-number" onclick="calculator.appendNumber('1')">1</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('2')">2</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('3')">3</button>
-            <button class="btn btn-equals" onclick="calculator.compute()">=</button>
-
-            <button class="btn btn-number btn-zero" onclick="calculator.appendNumber('0')">0</button>
-            <button class="btn btn-number" onclick="calculator.appendNumber('.')">.</button>
+        <div class="input-section">
+            <textarea
+                id="textInput"
+                placeholder="ここにテキストを入力してください...&#10;&#10;例: 人工知能 機械学習 深層学習 ニューラルネットワーク データサイエンス プログラミング Python JavaScript 自然言語処理 画像認識 音声認識"></textarea>
+            <button id="generateBtn" class="generate-btn">ワードクラウドを生成</button>
+            <button id="resetBtn" class="reset-btn">リセット</button>
         </div>
+
+        <div id="canvasContainer"></div>
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
